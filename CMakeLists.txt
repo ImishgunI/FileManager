@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 add_executable(FileManager)
 
-target_sources(FileManager PRIVATE src/main.cpp)
+target_sources(FileManager PRIVATE src/main.cpp src/utils/logger.hpp src/utils/logger.cpp)
 
 target_compile_options(FileManager PRIVATE
     -Wall -Wextra -Werror
