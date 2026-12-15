@@ -58,6 +58,8 @@ compile_commands.json
 
 # vcpkg
 vcpkg_installed/
+.zed/
+.vscode/
 
 # debug information files
 *.dwo
