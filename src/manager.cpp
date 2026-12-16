@@ -1,8 +1,8 @@
 #include "manager.hpp"
 #include <cerrno>
 #include <cstdio>
-#include <fcntl.h>
 #include <cstring>
+#include <fcntl.h>
 #include <unistd.h>
 
 Manager::~Manager() { close(fd); }
@@ -14,7 +14,7 @@ int Manager::create_file(const char *path, mode_t mode) {
   }
   fd = creat(path, mode);
   if (fd == -1) {
-    std::perror(std::std::strerror(errno));
+    std::perror(std::strerror(errno));
     return -1;
   }
   return 0;
