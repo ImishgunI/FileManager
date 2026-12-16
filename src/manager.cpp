@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <cstring>
 #include <fcntl.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 Manager::~Manager() { close(fd); }
@@ -30,10 +31,10 @@ int Manager::remove_file(const char *path) {
     std::perror(std::strerror(errno));
     return -1;
   }
-  return 0;
+  return res;
 }
 
-int Manager::update_file(const char *old_filename, const char *new_filename) {
+int Manager::update(const char *old_filename, const char *new_filename) {
   if (old_filename == nullptr || new_filename == nullptr) {
     std::perror("File cannot be nullptr\n");
     return -1;
@@ -43,5 +44,31 @@ int Manager::update_file(const char *old_filename, const char *new_filename) {
     std::perror(std::strerror(errno));
     return -1;
   }
-  return 0;
+  return res;
+}
+
+int Manager::make_dir(const char *path, mode_t mode) {
+  if (path == nullptr) {
+    std::perror("Path cannot be nullptr\n");
+    return -1;
+  }
+  int res = mkdir(path, mode);
+  if (res == -1) {
+    std::perror(std::strerror(errno));
+    return -1;
+  }
+  return res;
+}
+
+int Manager::remove_dir(const char *path) {
+  if (path == nullptr) {
+    std::perror("Failed to remove dir, path is nullptr\n");
+    return -1;
+  }
+  int res = rmdir(path);
+  if (res == -1) {
+    std::perror(std::strerror(errno));
+    return -1;
+  }
+  return res;
 }
