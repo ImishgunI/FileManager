@@ -4,13 +4,13 @@
 #include <sys/types.h>
 
 class Manager {
-    public:
-        ~Manager();
+public:
+  ~Manager();
 
-       int create_file(const char *path, mode_t mode);
-        int remove_file(const char *path);
-        int update_file(const char *old_file, const char *new_file);
+  int create_file(const char *path, mode_t mode);
+  int remove_file(const char *path);
+  int update_file(const char *old_file, const char *new_file);
 
-    private:
-        int fd = 0;
+private:
+  int fd = 0;
 };
