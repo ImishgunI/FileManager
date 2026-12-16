@@ -1,6 +1,5 @@
 #include "manager.hpp"
 #include "utils/logger.hpp"
-#include "manager.hpp"
 #include <fcntl.h>
 #include <getopt.h>
 #include <unistd.h>
@@ -12,7 +11,7 @@ int main(int argc, char **argv) {
     return -1;
   }
 
-  Manager manager {};
+  Manager manager{};
   int opt = 0;
   const char *shortopt = "c:d:u:";
   int option_index = 0;
@@ -22,21 +21,21 @@ int main(int argc, char **argv) {
                                      {nullptr, 0, nullptr, 0}};
   while ((opt = getopt_long(argc, argv, shortopt, long_opts, &option_index)) !=
          -1) {
-        switch(opt) {
-            case 'c':
-                manager.create_file(optarg, 644);
-                break;
-            case 'd':
-                manager.remove_file(optarg);
-                break;
-            case 'u':
-                manager.update_file(optarg, argv[optind]);
-                break;
-            case '?':
-                return 1;
-            default:
-                break;
-        }
+    switch (opt) {
+    case 'c':
+      manager.create_file(optarg, 644);
+      break;
+    case 'd':
+      manager.remove_file(optarg);
+      break;
+    case 'u':
+      manager.update_file(optarg, argv[optind]);
+      break;
+    case '?':
+      return 1;
+    default:
+      break;
+    }
   }
 
   return 0;
