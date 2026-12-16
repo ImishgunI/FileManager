@@ -15,9 +15,9 @@ int main(int argc, char **argv) {
   int opt = 0;
   const char *shortopt = "c:d:u:";
   int option_index = 0;
-  const struct option long_opts[] = {{"crd", required_argument, 0, 0},
-                                     {"rd", required_argument, 0, 0},
-                                     {"ud", required_argument, 0, 0},
+  const struct option long_opts[] = {{"crd", required_argument, nullptr, 256},
+                                     {"rd", required_argument, nullptr, 257},
+                                     {"ud", required_argument, nullptr, 258},
                                      {nullptr, 0, nullptr, 0}};
   while ((opt = getopt_long(argc, argv, shortopt, long_opts, &option_index)) !=
          -1) {
@@ -29,10 +29,19 @@ int main(int argc, char **argv) {
       manager.remove_file(optarg);
       break;
     case 'u':
-      manager.update_file(optarg, argv[optind]);
+      manager.update(optarg, argv[optind]);
       break;
     case '?':
       return 1;
+    case 256:
+      manager.make_dir(optarg, 755);
+      break;
+    case 257:
+      manager.remove_dir(optarg);
+      break;
+    case 258:
+      manager.update(optarg, argv[optind]);
+      break;
     default:
       break;
     }
